@@ -107,7 +107,7 @@ header .title .version,
   opacity: 0.9;
 }
 
-/* Centered black underline bar under the active nav item only */
+/* Single active nav indicator (no ::after double line) */
 header .router-link-active,
 nav .router-link-active,
 .nav .router-link-active,
@@ -117,22 +117,6 @@ nav a.active {
   font-weight: 700;
   background: transparent !important;
   box-shadow: none !important;
-}
-
-header .router-link-active::after,
-nav .router-link-active::after,
-.nav .router-link-active::after,
-header a.active::after,
-nav a.active::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -0.35rem;
-  transform: translateX(-50%);
-  width: 72%;
-  height: 3px;
-  background-color: #09070d;
-  border-radius: 999px;
 }
 
 /* Hide the sun / theme toggle icon in GDListTemplate header */
