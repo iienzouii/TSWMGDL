@@ -28,9 +28,16 @@ nav,
 
 /* Active level pill styling */
 .page-list .list .level.active,
-.router-link-active,
 [aria-selected="true"] {
   color: var(--neon-pink) !important;
+  box-shadow: inset 3px 0 0 var(--neon-pink);
+}
+
+header .router-link-active,
+nav .router-link-active,
+.nav .router-link-active {
+  color: #09070d !important;
+  font-weight: 700;
 }
 
 /* Submit / CTA & hover accents */
