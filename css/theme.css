@@ -1,0 +1,58 @@
+:root,
+body.dark,
+.dark {
+  --bg-primary: #09070d;
+  --bg-secondary: #120d1d;
+  --bg-card: #161024;
+  --text-primary: #f5efff;
+  --text-secondary: #c9b8e6;
+  --neon-pink: #ff10f0;
+  --neon-pink-glow: rgba(255, 16, 240, 0.35);
+}
+
+/* Keep the dark background and list column intact */
+html,
+body,
+#app,
+main,
+main.dark {
+  background-color: var(--bg-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Top navbar bar */
+header,
+header.dark,
+nav,
+.nav {
+  background: var(--neon-pink) !important;
+  border-bottom: 1px solid var(--neon-pink-glow) !important;
+}
+
+/* Selected level pill (#1 SampleLevel1) and active buttons */
+.active,
+.selected,
+[aria-selected="true"],
+.router-link-active,
+.list-entry.active,
+.level.active,
+button.active,
+[class*="active"] {
+  background-color: var(--neon-pink) !important;
+  color: #09070d !important;
+}
+
+/* Submit Record button text + hover accents */
+.nav__cta,
+a[href*="submit"],
+button[class*="submit"],
+[class*="submit"] {
+  color: var(--neon-pink) !important;
+  border-color: var(--neon-pink) !important;
+}
+
+/* Subtle pink focus/hover states on ranks & links */
+.rank:hover,
+a:hover {
+  color: var(--neon-pink) !important;
+}
