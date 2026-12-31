@@ -287,10 +287,20 @@ a:hover {
   color: var(--neon-pink) !important;
 }
 
+/* 3-part AREDL-style layout: Sidebar | Level Card | Victors Card */
+.page-list {
+  display: grid !important;
+  grid-template-columns: 360px minmax(0, 1.55fr) minmax(290px, 0.82fr) !important;
+  gap: 1.35rem !important;
+  align-items: start !important;
+  padding-inline: 1.25rem !important;
+  padding-top: 1.25rem !important;
+}
+
 /* Framed sidebar with fixed search bar + scrollable levels */
 .page-list .list-container {
-  flex: 0 0 360px !important;
-  width: 360px !important;
+  flex: none !important;
+  width: 100% !important;
   max-width: 360px !important;
   align-self: flex-start !important;
 }
@@ -388,7 +398,7 @@ a:hover {
   overflow-y: auto !important;
   padding-right: 0.3rem;
   scrollbar-width: thin;
-  scrollbar-color: rgba(255, 16, 240, 0.65) transparent;
+  scrollbar-color: transparent transparent !important;
 }
 
 .page-list .list::-webkit-scrollbar {
@@ -400,10 +410,147 @@ a:hover {
 }
 
 .page-list .list::-webkit-scrollbar-thumb {
-  background: rgba(255, 16, 240, 0.65);
+  background: transparent !important;
   border-radius: 999px;
 }
 
-.page-list .list::-webkit-scrollbar-thumb:hover {
+/* AREDL-style hover-to-reveal neon-pink scrollbar */
+.page-list .list:hover {
+  scrollbar-color: rgba(255, 16, 240, 0.78) transparent !important;
+}
+
+.page-list .list:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 16, 240, 0.78) !important;
+}
+
+.page-list .list:hover::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-pink) !important;
+}
+
+/* Center column: plum-framed level detail card matching the sidebar */
+.page-list .level-container,
+.page-list .level-content,
+.page-list .level-info {
+  background-color: rgba(22, 16, 36, 0.78) !important;
+  border: 1.5px solid rgba(255, 16, 240, 0.42) !important;
+  box-shadow: 0 0 22px rgba(255, 16, 240, 0.14), inset 0 0 14px rgba(255, 16, 240, 0.05) !important;
+  border-radius: 16px !important;
+  padding: 1.5rem !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+}
+
+/* Title + underline divider */
+.page-list .level-title,
+.page-list h1,
+.page-list h2 {
+  margin-top: 0 !important;
+  padding-bottom: 0.75rem !important;
+  border-bottom: 1px solid rgba(255, 16, 240, 0.28) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Bigger centered video */
+.page-list .video-container,
+.page-list .video,
+.page-list iframe {
+  width: 100% !important;
+  aspect-ratio: 16 / 9 !important;
+  border-radius: 14px !important;
+  margin-top: 1rem !important;
+}
+
+/* Level ID + List Points strip below the video */
+.page-list .stats,
+.page-list .meta {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+  margin-top: 1.15rem !important;
+  padding-top: 1rem !important;
+  border-top: 1px solid rgba(255, 16, 240, 0.24) !important;
+  text-align: center !important;
+}
+
+/* Right column: Victors card matching the sidebar border/glow, no search bar */
+.page-list .meta-container,
+.page-list .victors-panel,
+.page-list .sidebar-right {
+  background-color: rgba(22, 16, 36, 0.78) !important;
+  border: 1.5px solid rgba(255, 16, 240, 0.42) !important;
+  box-shadow: 0 0 22px rgba(255, 16, 240, 0.14), inset 0 0 14px rgba(255, 16, 240, 0.05) !important;
+  border-radius: 16px !important;
+  padding: 1.25rem 1.1rem !important;
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  max-height: 78vh !important;
+  overflow-y: auto !important;
+}
+
+/* Hide old right-side text/credit/search inside the 3-column grid */
+.page-list .creators,
+.page-list .editors,
+.page-list .requirements,
+.page-list .credit,
+.page-list .layout-credit,
+.page-list .meta-container .search,
+.page-list .victors-panel .list-search {
+  display: none !important;
+}
+
+/* Victor rows + completion video button */
+.victor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 0.8rem;
+  margin-top: 0.55rem;
+  border-radius: 12px;
+  background-color: #140d1e;
+  border: 1px solid rgba(255, 16, 240, 0.24);
+}
+
+.victor-video-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 16, 240, 0.6);
+  background: rgba(255, 16, 240, 0.14);
+  color: var(--neon-pink) !important;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.victor-video-btn:hover {
   background: var(--neon-pink);
+  color: #09070d !important;
+}
+
+/* Bottom footer only visible when scrolling down */
+.site-footer,
+footer.site-footer {
+  margin-top: 4rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  opacity: 0.75;
+}
+
+@media (max-width: 1280px) {
+  .page-list {
+    grid-template-columns: 320px minmax(0, 1fr) !important;
+  }
+
+  .page-list .meta-container,
+  .page-list .victors-panel,
+  .page-list .sidebar-right {
+    grid-column: 1 / -1 !important;
+    max-height: none !important;
+  }
 }
