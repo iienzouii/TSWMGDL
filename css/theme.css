@@ -285,3 +285,68 @@ button[class*="submit"] {
 a:hover {
   color: var(--neon-pink) !important;
 }
+
+/* Search bar + spacing above the left-column level list */
+.list-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.list-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.list-search__input {
+  width: 100%;
+  padding: 0.65rem 2.25rem 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 16, 240, 0.45);
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.list-search__input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.75;
+}
+
+.list-search__input:focus {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 0 2px var(--neon-pink-glow);
+}
+
+.list-search__clear {
+  position: absolute;
+  right: 0.6rem;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0.15rem 0.35rem;
+}
+
+.list-search__clear:hover {
+  color: var(--neon-pink);
+}
+
+.list-search__empty {
+  padding: 1rem 0.75rem;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Nudge the level cards slightly down from the search bar */
+.page-list .list {
+  margin-top: 0.25rem;
+}
