@@ -95,6 +95,33 @@ header .title .version,
   opacity: 0.9;
 }
 
+/* Hide the sun / theme toggle icon while keeping Discord & Submit Record */
+header button[aria-label*="theme" i],
+header button[title*="theme" i],
+header button[class*="theme" i],
+header .theme-toggle,
+header .dark-toggle,
+header [data-theme-toggle],
+nav button[aria-label*="theme" i],
+nav button[title*="theme" i],
+nav .theme-toggle,
+header > :last-child > button:first-child:not(.nav__cta):not([href*="discord" i]),
+header > :last-child > :first-child:has(svg):not(a[href*="discord" i]):not(.nav__cta) {
+  display: none !important;
+}
+
+/* Keep right-side Discord icon and Submit Record aligned */
+header .nav__actions,
+header .actions,
+header .right,
+.nav .nav__actions,
+.nav .actions {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 0.75rem !important;
+  margin-left: auto !important;
+}
+
 /* Active level pill styling */
 .page-list .list .level.active,
 [aria-selected="true"] {
