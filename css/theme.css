@@ -10,7 +10,6 @@ body.dark,
   --neon-pink-glow: rgba(255, 16, 240, 0.35);
 }
 
-/* Dark background without touching layout/grid/flex */
 html,
 body {
   background-color: var(--bg-primary) !important;
@@ -27,7 +26,15 @@ nav,
   border-bottom: 1px solid var(--neon-pink-glow) !important;
 }
 
-/* Pink accents on buttons & links */
+/* Active level pill styling */
+.page-list .list .level.active,
+.router-link-active,
+[aria-selected="true"] {
+  background-color: var(--neon-pink) !important;
+  color: #09070d !important;
+}
+
+/* Submit / CTA & hover accents */
 .nav__cta,
 a[href*="submit"],
 button[class*="submit"] {
@@ -39,10 +46,4 @@ button[class*="submit"] {
 .rank:hover,
 a:hover {
   color: var(--neon-pink) !important;
-}
-
-/* Active item color only (no width/flex changes) */
-.router-link-active,
-[aria-selected="true"] {
-  color: #09070d !important;
 }
