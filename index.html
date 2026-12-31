@@ -36,10 +36,10 @@
     </head>
     <body id="app">
         <header :class="{ dark: store.dark }">
-            <div class="logo">
+            <router-link class="logo nav__logo" to="/">
                 <h2>TSWMGDL</h2>
                 <p>v1.0.0</p>
-            </div>
+            </router-link>
             <nav class="nav">
                 <router-link
                     class="nav__tab"
