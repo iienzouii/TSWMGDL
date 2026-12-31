@@ -286,7 +286,7 @@ a:hover {
   color: var(--neon-pink) !important;
 }
 
-/* Tall, slightly brighter plum sidebar panel with internal scroll */
+/* Tall AREDL-style plum sidebar panel with pink border, glow & internal scroll */
 .page-list .list-container {
   flex: 0 0 360px !important;
   width: 360px !important;
@@ -299,12 +299,14 @@ a:hover {
   flex-direction: column;
   gap: 1.1rem;
   width: 100%;
-  height: calc(100vh - 116px);
-  max-height: calc(100vh - 116px);
-  margin-top: 1.25rem !important;
+  height: calc(100vh - 96px);
+  min-height: 780px;
+  max-height: 1200px;
+  margin-top: 1rem !important;
   padding: 1.25rem 1rem;
   background-color: #1c142e;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1.5px solid rgba(255, 16, 240, 0.42) !important;
+  box-shadow: 0 0 22px rgba(255, 16, 240, 0.14), inset 0 0 14px rgba(255, 16, 240, 0.05) !important;
   border-radius: 16px;
   overflow: hidden;
   box-sizing: border-box;
