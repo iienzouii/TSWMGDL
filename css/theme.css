@@ -42,6 +42,7 @@ header .title,
   justify-content: flex-start !important;
   gap: 0.45rem !important;
   padding-top: 0.35rem !important;
+  padding-left: 1.25rem !important;
   white-space: nowrap !important;
 }
 
@@ -58,8 +59,31 @@ header .title * {
   white-space: nowrap !important;
 }
 
-header > :first-child :last-child,
-.nav > :first-child :last-child,
+/* Give List / Leaderboard / Roulette breathing room off the left edge */
+header nav,
+header .nav-links,
+header ul,
+nav ul,
+.nav ul {
+  padding-left: 1.25rem !important;
+  gap: 1.5rem !important;
+}
+
+/* Keep nav links (like List) at normal size */
+header a,
+nav a,
+.nav a,
+header .router-link-active,
+nav .router-link-active,
+.nav .router-link-active {
+  font-size: 1rem !important;
+}
+
+/* Scale only the version tag slightly without shrinking it */
+header > :first-child small,
+header > :first-child .version,
+.nav > :first-child small,
+.nav > :first-child .version,
 header .nav__brand small,
 header .nav__brand .version,
 header .brand small,
@@ -67,8 +91,8 @@ header .brand .version,
 header .title small,
 header .title .version,
 .nav .version {
-  font-size: 0.72em !important;
-  opacity: 0.85;
+  font-size: 0.88em !important;
+  opacity: 0.9;
 }
 
 /* Active level pill styling */
