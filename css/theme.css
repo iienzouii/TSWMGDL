@@ -26,6 +26,31 @@ nav,
   border-bottom: 1px solid var(--neon-pink-glow) !important;
 }
 
+/* Put v1.0.0 inline to the right of TSWMGDL */
+header .nav__brand,
+header .brand,
+header .title,
+.nav .nav__brand,
+.nav .brand {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: baseline !important;
+  gap: 0.45rem !important;
+  white-space: nowrap !important;
+}
+
+header .nav__brand small,
+header .nav__brand .version,
+header .brand small,
+header .brand .version,
+header .title small,
+header .title .version,
+.nav .version {
+  font-size: 0.72em !important;
+  opacity: 0.85;
+  line-height: 1 !important;
+}
+
 /* Active level pill styling */
 .page-list .list .level.active,
 [aria-selected="true"] {
