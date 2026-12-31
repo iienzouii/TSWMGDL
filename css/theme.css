@@ -10,48 +10,43 @@ body.dark,
   --neon-pink-glow: rgba(255, 16, 240, 0.35);
 }
 
-/* Keep the dark background and list column intact */
+/* Keep dark background without breaking flex/grid containers */
 html,
-body,
-#app,
-main,
-main.dark {
+body {
   background-color: var(--bg-primary) !important;
   color: var(--text-primary) !important;
 }
 
-/* Top navbar bar */
+/* Navbar color only (leave display/flex/height to nav.css) */
 header,
 header.dark,
 nav,
 .nav {
-  background: var(--neon-pink) !important;
+  background-color: var(--neon-pink) !important;
+  background-image: none !important;
   border-bottom: 1px solid var(--neon-pink-glow) !important;
 }
 
-/* Selected level pill (#1 SampleLevel1) and active buttons */
-.active,
-.selected,
-[aria-selected="true"],
-.router-link-active,
+/* Keep Submit Record button readable as a pill */
+.nav__cta,
+a[href*="submit"],
+button[class*="submit"] {
+  background-color: var(--bg-primary) !important;
+  color: var(--neon-pink) !important;
+  border-color: var(--neon-pink) !important;
+  width: auto !important;
+}
+
+/* Target only selected/active list items, not every [class*="active"] wrapper */
 .list-entry.active,
 .level.active,
-button.active,
-[class*="active"] {
+.router-link-active,
+[aria-selected="true"] {
   background-color: var(--neon-pink) !important;
   color: #09070d !important;
 }
 
-/* Submit Record button text + hover accents */
-.nav__cta,
-a[href*="submit"],
-button[class*="submit"],
-[class*="submit"] {
-  color: var(--neon-pink) !important;
-  border-color: var(--neon-pink) !important;
-}
-
-/* Subtle pink focus/hover states on ranks & links */
+/* Hover accents */
 .rank:hover,
 a:hover {
   color: var(--neon-pink) !important;
