@@ -15,6 +15,12 @@ const roleIconMap = {
 };
 
 export default {
+    props: {
+        isOldList: {
+            type: Boolean,
+            default: false,
+        },
+    },
     components: { Spinner, LevelAuthors },
     template: `
         <main v-if="loading">
@@ -22,19 +28,47 @@ export default {
         </main>
         <main v-else class="page-list">
             <div class="list-container">
-                <table class="list" v-if="list">
-                    <tr v-for="([level, err], i) in list">
-                        <td class="rank">
-                            <p v-if="i + 1 <= 150" class="type-label-lg">#{{ i + 1 }}</p>
-                            <p v-else class="type-label-lg">Legacy</p>
-                        </td>
-                        <td class="level" :class="{ 'active': selected == i, 'error': !level }">
-                            <button @click="selected = i">
-                                <span class="type-label-lg">{{ level?.name || \`Error (\${err}.json)\` }}</span>
-                            </button>
-                        </td>
-                    </tr>
-                </table>
+                <div class="list-sidebar">
+                    <div class="list-search">
+                        <input
+                            v-model="searchQuery"
+                            type="search"
+                            class="list-search__input"
+                            placeholder="Search levels, #rank, or creator..."
+                            aria-label="Search levels"
+                        />
+                        <button
+                            v-if="searchQuery"
+                            type="button"
+                            class="list-search__clear"
+                            @click="searchQuery = ''"
+                            aria-label="Clear search"
+                        >
+                            ×
+                        </button>
+                    </div>
+                    <table class="list" v-if="list && list.length">
+                        <tr
+                            v-for="item in filteredList"
+                            :key="item.index"
+                        >
+                            <td class="rank">
+                                <p v-if="item.index + 1 <= 150" class="type-label-lg">#{{ item.index + 1 }}</p>
+                                <p v-else class="type-label-lg">Legacy</p>
+                            </td>
+                            <td class="level" :class="{ 'active': selected == item.index, 'error': !item.level }">
+                                <button @click="selected = item.index">
+                                    <span class="type-label-lg">{{ item.level?.name || \`Error (\${item.err}.json)\` }}</span>
+                                </button>
+                            </td>
+                        </tr>
+                        <tr v-if="filteredList.length === 0">
+                            <td colspan="2" class="list-search__empty">
+                                No levels match "{{ searchQuery }}"
+                            </td>
+                        </tr>
+                    </table>
+                </div>
             </div>
             <div class="level-container">
                 <div class="level" v-if="level">
@@ -57,7 +91,7 @@ export default {
                     </ul>
                     <h2>Records</h2>
                     <p v-if="selected + 1 <= 75"><strong>{{ level.percentToQualify }}%</strong> or better to qualify</p>
-                    <p v-else-if="selected +1 <= 150"><strong>100%</strong> or better to qualify</p>
+                    <p v-else-if="selected + 1 <= 150"><strong>100%</strong> or better to qualify</p>
                     <p v-else>This level does not accept new records.</p>
                     <table class="records">
                         <tr v-for="record in level.records" class="record">
@@ -132,15 +166,44 @@ export default {
         editors: [],
         loading: true,
         selected: 0,
+        searchQuery: "",
+        toggledShowcase: false,
         errors: [],
         roleIconMap,
-        store
+        store,
     }),
     computed: {
+        filteredList() {
+            const q = this.searchQuery.trim().toLowerCase();
+            return (this.list || [])
+                .map(([level, err], index) => ({ level, err, index }))
+                .filter(({ level, err, index }) => {
+                    if (!q) return true;
+                    const rank = index + 1;
+                    const name = (level?.name || "").toLowerCase();
+                    const author = (level?.author || "").toLowerCase();
+                    const verifier = (level?.verifier || "").toLowerCase();
+                    const creators = Array.isArray(level?.creators)
+                        ? level.creators.join(" ").toLowerCase()
+                        : "";
+                    const errText = (err || "").toLowerCase();
+
+                    return (
+                        name.includes(q) ||
+                        `#${rank}`.includes(q) ||
+                        String(rank) === q ||
+                        author.includes(q) ||
+                        verifier.includes(q) ||
+                        creators.includes(q) ||
+                        errText.includes(q)
+                    );
+                });
+        },
         level() {
-            return this.list[this.selected][0];
+            return this.list?.[this.selected]?.[0] || null;
         },
         video() {
+            if (!this.level?.verification) return "";
             if (!this.level.showcase) {
                 return embed(this.level.verification);
             }
@@ -152,33 +215,45 @@ export default {
             );
         },
     },
-    async mounted() {
-        // Hide loading spinner
-        this.list = await fetchList();
-        this.editors = await fetchEditors();
-
-        // Error handling
-        if (!this.list) {
-            this.errors = [
-                "Failed to load list. Retry in a few minutes or notify list staff.",
-            ];
-        } else {
-            this.errors.push(
-                ...this.list
-                    .filter(([_, err]) => err)
-                    .map(([_, err]) => {
-                        return `Failed to load level. (${err}.json)`;
-                    })
-            );
-            if (!this.editors) {
-                this.errors.push("Failed to load list editors.");
+    watch: {
+        filteredList(next) {
+            if (!next.length) return;
+            const stillVisible = next.some((item) => item.index === this.selected);
+            if (!stillVisible) {
+                this.selected = next[0].index;
             }
-        }
-
-        this.loading = false;
+        },
+    },
+    async mounted() {
+        await this.loadListData();
     },
     methods: {
         embed,
         score,
+        async loadListData() {
+            this.loading = true;
+            this.errors = [];
+            this.selected = 0;
+
+            this.list = await fetchList();
+            this.editors = await fetchEditors();
+
+            if (!this.list) {
+                this.errors = [
+                    "Failed to load list. Retry in a few minutes or notify list staff.",
+                ];
+            } else {
+                this.errors.push(
+                    ...this.list
+                        .filter(([_, err]) => err)
+                        .map(([_, err]) => `Failed to load level. (${err}.json)`)
+                );
+                if (!this.editors) {
+                    this.errors.push("Failed to load list editors.");
+                }
+            }
+
+            this.loading = false;
+        },
     },
 };
