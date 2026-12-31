@@ -286,7 +286,7 @@ a:hover {
   color: var(--neon-pink) !important;
 }
 
-/* Search bar + spacing above the left-column level list */
+/* Transparent dark, rounded search bar with magnifying glass icon */
 .list-sidebar {
   display: flex;
   flex-direction: column;
@@ -298,37 +298,50 @@ a:hover {
   position: relative;
   display: flex;
   align-items: center;
+  width: 100%;
+}
+
+.list-search .search-icon {
+  position: absolute;
+  left: 0.95rem;
+  color: #726b80;
+  pointer-events: none;
+  width: 16px;
+  height: 16px;
+  stroke: #726b80;
+  stroke-width: 2.25;
+  opacity: 0.75;
 }
 
 .list-search__input {
   width: 100%;
-  padding: 0.65rem 2.25rem 0.65rem 0.85rem;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 16, 240, 0.45);
-  background-color: var(--bg-card);
+  padding: 0.65rem 2.25rem 0.65rem 2.45rem;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  background-color: rgba(22, 16, 36, 0.45);
   color: var(--text-primary);
   font-family: inherit;
   font-size: 0.95rem;
   outline: none;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .list-search__input::placeholder {
-  color: var(--text-secondary);
-  opacity: 0.75;
+  color: #726b80;
 }
 
 .list-search__input:focus {
-  border-color: var(--neon-pink);
+  background-color: rgba(22, 16, 36, 0.65);
+  border-color: rgba(255, 16, 240, 0.4);
   box-shadow: 0 0 0 2px var(--neon-pink-glow);
 }
 
 .list-search__clear {
   position: absolute;
-  right: 0.6rem;
+  right: 0.65rem;
   background: transparent;
   border: none;
-  color: var(--text-secondary);
+  color: #726b80;
   font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
@@ -346,7 +359,7 @@ a:hover {
   font-size: 0.9rem;
 }
 
-/* Nudge the level cards slightly down from the search bar */
+/* Nudge level cards slightly down */
 .page-list .list {
   margin-top: 0.25rem;
 }
