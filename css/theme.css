@@ -24,6 +24,11 @@ nav,
   background: var(--neon-pink) !important;
   background-color: var(--neon-pink) !important;
   border-bottom: 1px solid var(--neon-pink-glow) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 1.5rem !important;
+  padding-inline: 1.25rem !important;
 }
 
 /* Brand block: left-anchored, nudged down, TSWMGDL + v1.0.0 inline */
@@ -42,7 +47,6 @@ header .title,
   justify-content: flex-start !important;
   gap: 0.45rem !important;
   padding-top: 0.35rem !important;
-  padding-left: 1.25rem !important;
   white-space: nowrap !important;
 }
 
@@ -59,24 +63,32 @@ header .title * {
   white-space: nowrap !important;
 }
 
-/* Give List / Leaderboard / Roulette breathing room off the left edge */
+/* Nav links row */
 header nav,
 header .nav-links,
 header ul,
 nav ul,
 .nav ul {
-  padding-left: 1.25rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
   gap: 1.5rem !important;
+  padding-left: 1.25rem !important;
+  margin: 0 !important;
 }
 
-/* Keep nav links (like List) at normal size */
 header a,
 nav a,
 .nav a,
 header .router-link-active,
 nav .router-link-active,
 .nav .router-link-active {
+  position: relative;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
   font-size: 1rem !important;
+  white-space: nowrap !important;
+  text-decoration: none;
 }
 
 /* Scale only the version tag slightly without shrinking it */
@@ -95,22 +107,50 @@ header .title .version,
   opacity: 0.9;
 }
 
-/* Hide the sun / theme toggle icon while keeping Discord & Submit Record */
+/* Centered black underline bar under the active nav item only */
+header .router-link-active,
+nav .router-link-active,
+.nav .router-link-active,
+header a.active,
+nav a.active {
+  color: #09070d !important;
+  font-weight: 700;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+header .router-link-active::after,
+nav .router-link-active::after,
+.nav .router-link-active::after,
+header a.active::after,
+nav a.active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.35rem;
+  transform: translateX(-50%);
+  width: 72%;
+  height: 3px;
+  background-color: #09070d;
+  border-radius: 999px;
+}
+
+/* Hide the sun / theme toggle icon in GDListTemplate header */
+header button:has(svg.lucide-sun),
+header button:has([data-icon="sun"]),
+header button[aria-label*="dark" i],
+header button[aria-label*="light" i],
 header button[aria-label*="theme" i],
 header button[title*="theme" i],
-header button[class*="theme" i],
 header .theme-toggle,
 header .dark-toggle,
 header [data-theme-toggle],
-nav button[aria-label*="theme" i],
-nav button[title*="theme" i],
-nav .theme-toggle,
-header > :last-child > button:first-child:not(.nav__cta):not([href*="discord" i]),
-header > :last-child > :first-child:has(svg):not(a[href*="discord" i]):not(.nav__cta) {
+.nav .theme-toggle,
+header .nav__actions > button:first-child:not(.nav__cta) {
   display: none !important;
 }
 
-/* Keep right-side Discord icon and Submit Record aligned */
+/* Right-side controls: Discord + Submit Record pinned cleanly */
 header .nav__actions,
 header .actions,
 header .right,
@@ -127,13 +167,6 @@ header .right,
 [aria-selected="true"] {
   color: var(--neon-pink) !important;
   box-shadow: inset 3px 0 0 var(--neon-pink);
-}
-
-header .router-link-active,
-nav .router-link-active,
-.nav .router-link-active {
-  color: #09070d !important;
-  font-weight: 700;
 }
 
 /* Submit / CTA & hover accents */
