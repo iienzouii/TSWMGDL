@@ -286,12 +286,12 @@ a:hover {
   color: var(--neon-pink) !important;
 }
 
-/* Transparent dark, rounded search bar with magnifying glass icon */
+/* Dark plum-tinted search bar with muted magenta border & no glow */
 .list-sidebar {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding-top: 0.5rem;
+  gap: 1.25rem;
+  padding-top: 0.85rem;
 }
 
 .list-search {
@@ -303,45 +303,45 @@ a:hover {
 
 .list-search .search-icon {
   position: absolute;
-  left: 0.95rem;
-  color: #726b80;
+  left: 1rem;
+  color: #6f667d;
+  stroke: #6f667d;
+  stroke-width: 2;
+  width: 17px;
+  height: 17px;
   pointer-events: none;
-  width: 16px;
-  height: 16px;
-  stroke: #726b80;
-  stroke-width: 2.25;
-  opacity: 0.75;
 }
 
 .list-search__input {
   width: 100%;
-  padding: 0.65rem 2.25rem 0.65rem 2.45rem;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  background-color: rgba(22, 16, 36, 0.45);
+  padding: 0.72rem 2.35rem 0.72rem 2.65rem;
+  border-radius: 14px;
+  border: 1.5px solid #6b1468;
+  background-color: #181024;
   color: var(--text-primary);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: 1rem;
+  box-shadow: none;
   outline: none;
-  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .list-search__input::placeholder {
-  color: #726b80;
+  color: #7c738c;
 }
 
 .list-search__input:focus {
-  background-color: rgba(22, 16, 36, 0.65);
-  border-color: rgba(255, 16, 240, 0.4);
-  box-shadow: 0 0 0 2px var(--neon-pink-glow);
+  border-color: #8f1d8b;
+  background-color: #1c132a;
+  box-shadow: none;
 }
 
 .list-search__clear {
   position: absolute;
-  right: 0.65rem;
+  right: 0.7rem;
   background: transparent;
   border: none;
-  color: #726b80;
+  color: #7c738c;
   font-size: 1.15rem;
   line-height: 1;
   cursor: pointer;
@@ -349,7 +349,7 @@ a:hover {
 }
 
 .list-search__clear:hover {
-  color: var(--neon-pink);
+  color: var(--text-primary);
 }
 
 .list-search__empty {
@@ -359,7 +359,8 @@ a:hover {
   font-size: 0.9rem;
 }
 
-/* Nudge level cards slightly down */
+/* Push the level cards down cleanly below the search bar */
+.page-list .list-sidebar .list,
 .page-list .list {
-  margin-top: 0.25rem;
+  margin-top: 1.15rem !important;
 }
