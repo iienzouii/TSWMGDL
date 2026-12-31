@@ -118,50 +118,38 @@ export default {
                     <p>(ノಠ益ಠ)ノ彡┻━┻</p>
                 </div>
             </div>
-            <div class="meta-container">
-                <div class="meta">
-                    <div class="errors" v-show="errors.length > 0">
-                        <p class="error" v-for="error of errors">{{ error }}</p>
-                    </div>
-                    <div class="og">
-                        <p class="type-label-md">Website layout made by <a href="https://tsl.pages.dev/" target="_blank">TheShittyList</a></p>
-                    </div>
-                    <template v-if="editors">
-                        <h3>List Editors</h3>
-                        <ol class="editors">
-                            <li v-for="editor in editors">
-                                <img :src="\`/assets/\${roleIconMap[editor.role]}\${store.dark ? '-dark' : ''}.svg\`" :alt="editor.role">
-                                <a v-if="editor.link" class="type-label-lg link" target="_blank" :href="editor.link">{{ editor.name }}</a>
-                                <p v-else>{{ editor.name }}</p>
-                            </li>
-                        </ol>
-                    </template>
-                    <h3>Submission Requirements</h3>
-                    <p>
-                        Achieved the record without using hacks (however, FPS bypass is allowed, up to 360fps)
-                    </p>
-                    <p>
-                        Achieved the record on the level that is listed on the site - please check the level ID before you submit a record
-                    </p>
-                    <p>
-                        Have either source audio or clicks/taps in the video. Edited audio only does not count
-                    </p>
-                    <p>
-                        The recording must have a previous attempt and entire death animation shown before the completion, unless the completion is on the first attempt. Everyplay records are exempt from this
-                    </p>
-                    <p>
-                        The recording must also show the player hit the endwall, or the completion will be invalidated.
-                    </p>
-                    <p>
-                        Do not use secret routes or bug routes
-                    </p>
-                    <p>
-                        Do not use easy modes, only a record of the unmodified level qualifies
-                    </p>
-                    <p>
-                        Once a level falls onto the Legacy List, we accept records for it for 24 hours after it falls off, then afterwards we never accept records for said level
-                    </p>
+            <div class="meta-container victors-panel">
+                <div class="errors" v-show="errors.length > 0">
+                    <p class="error" v-for="error of errors">{{ error }}</p>
                 </div>
+                <div class="victors-header">
+                    <h2>Victors ({{ victors.length }})</h2>
+                </div>
+                <div v-if="victors.length" class="victors-list">
+                    <div
+                        v-for="(record, index) in victors"
+                        :key="index"
+                        class="victor-row"
+                    >
+                        <div class="victors-info">
+                            <span class="victor-name">{{ record.user }}</span>
+                            <span class="victor-meta">
+                                {{ record.percent || 100 }}%<span v-if="record.hz"> · {{ record.hz }}Hz</span>
+                            </span>
+                        </div>
+                        <a
+                            v-if="record.link"
+                            class="victor-video-btn"
+                            :href="record.link"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            title="Watch completion video"
+                        >
+                            ▶
+                        </a>
+                    </div>
+                </div>
+                <p v-else class="victors-empty">No victors listed yet.</p>
             </div>
         </main>
     `,
@@ -205,6 +193,9 @@ export default {
         },
         level() {
             return this.list?.[this.selected]?.[0] || null;
+        },
+        victors() {
+            return (this.level?.records || []).filter((r) => (r.percent ?? 100) >= 100);
         },
         video() {
             if (!this.level?.verification) return "";
