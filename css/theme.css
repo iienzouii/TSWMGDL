@@ -485,6 +485,39 @@ a:hover {
   min-width: 0 !important;
   max-height: 78vh !important;
   overflow-y: auto !important;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent !important;
+}
+
+.page-list .meta-container::-webkit-scrollbar,
+.page-list .victors-panel::-webkit-scrollbar,
+.page-list .sidebar-right::-webkit-scrollbar {
+  width: 4px;
+}
+
+.page-list .meta-container::-webkit-scrollbar-track,
+.page-list .victors-panel::-webkit-scrollbar-track,
+.page-list .sidebar-right::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.page-list .meta-container::-webkit-scrollbar-thumb,
+.page-list .victors-panel::-webkit-scrollbar-thumb,
+.page-list .sidebar-right::-webkit-scrollbar-thumb {
+  background: transparent !important;
+  border-radius: 999px;
+}
+
+.page-list .meta-container:hover,
+.page-list .victors-panel:hover,
+.page-list .sidebar-right:hover {
+  scrollbar-color: rgba(255, 16, 240, 0.78) transparent !important;
+}
+
+.page-list .meta-container:hover::-webkit-scrollbar-thumb,
+.page-list .victors-panel:hover::-webkit-scrollbar-thumb,
+.page-list .sidebar-right:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 16, 240, 0.78) !important;
 }
 
 /* Hide old right-side text/credit/search inside the 3-column grid */
@@ -494,8 +527,66 @@ a:hover {
 .page-list .credit,
 .page-list .layout-credit,
 .page-list .meta-container .search,
-.page-list .victors-panel .list-search {
+.page-list .victors-panel .list-search,
+.victors-panel .search,
+.victors-panel input[type="search"],
+.victors-panel input[placeholder*="Search" i] {
   display: none !important;
+}
+
+/* Victors panel header + Lexend Deca typography */
+.victors-panel .victors-header {
+  padding-bottom: 0.7rem;
+  margin-bottom: 0.65rem;
+  border-bottom: 1px solid rgba(255, 16, 240, 0.28);
+}
+
+.victors-panel .victors-header h2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  text-align: left !important;
+  font-family: "Lexend Deca", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text-primary) !important;
+}
+
+.victors-panel .victor-row,
+.victors-panel .victor-row * {
+  font-family: "Lexend Deca", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  letter-spacing: 0.01em !important;
+}
+
+.victors-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.victors-panel .victor-name,
+.victors-panel .victors-info {
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  line-height: 1.25 !important;
+  color: var(--text-primary) !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.victors-panel .victor-meta {
+  font-size: 0.95rem !important;
+  font-weight: 500 !important;
+  color: var(--text-secondary) !important;
+}
+
+.victors-empty {
+  font-family: "Lexend Deca", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0.5rem 0 0;
 }
 
 /* Victor rows + completion video button */
@@ -509,6 +600,11 @@ a:hover {
   border-radius: 12px;
   background-color: #140d1e;
   border: 1px solid rgba(255, 16, 240, 0.24);
+}
+
+.victors-panel .victor-row:hover .victor-name,
+.victors-panel .victor-row.active .victor-name {
+  color: var(--neon-pink) !important;
 }
 
 .victor-video-btn {
