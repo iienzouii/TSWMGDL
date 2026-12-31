@@ -10,44 +10,39 @@ body.dark,
   --neon-pink-glow: rgba(255, 16, 240, 0.35);
 }
 
-/* Keep dark background without breaking flex/grid containers */
+/* Dark background without touching layout/grid/flex */
 html,
 body {
   background-color: var(--bg-primary) !important;
   color: var(--text-primary) !important;
 }
 
-/* Navbar color only (leave display/flex/height to nav.css) */
+/* Full neon-pink top bar */
 header,
 header.dark,
 nav,
 .nav {
+  background: var(--neon-pink) !important;
   background-color: var(--neon-pink) !important;
-  background-image: none !important;
   border-bottom: 1px solid var(--neon-pink-glow) !important;
 }
 
-/* Keep Submit Record button readable as a pill */
+/* Pink accents on buttons & links */
 .nav__cta,
 a[href*="submit"],
 button[class*="submit"] {
   background-color: var(--bg-primary) !important;
   color: var(--neon-pink) !important;
   border-color: var(--neon-pink) !important;
-  width: auto !important;
 }
 
-/* Target only selected/active list items, not every [class*="active"] wrapper */
-.list-entry.active,
-.level.active,
-.router-link-active,
-[aria-selected="true"] {
-  background-color: var(--neon-pink) !important;
-  color: #09070d !important;
-}
-
-/* Hover accents */
 .rank:hover,
 a:hover {
   color: var(--neon-pink) !important;
+}
+
+/* Active item color only (no width/flex changes) */
+.router-link-active,
+[aria-selected="true"] {
+  color: #09070d !important;
 }
