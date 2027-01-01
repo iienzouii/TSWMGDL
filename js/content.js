@@ -61,14 +61,9 @@ export async function fetchLeaderboard() {
             return;
         }
 
-        // Verification (fallback to author/creators if `verifier` is omitted)
-        const rawVerifier =
-            level.verifier ||
-            level.author ||
-            (Array.isArray(level.creators) ? level.creators[0] : '');
-
-        if (typeof rawVerifier === 'string' && rawVerifier.trim()) {
-            const verifierName = rawVerifier.trim();
+        // Verification (only credits players when `verifier` is explicitly set)
+        if (typeof level.verifier === 'string' && level.verifier.trim()) {
+            const verifierName = level.verifier.trim();
             const verifier =
                 Object.keys(scoreMap).find(
                     (u) => u.toLowerCase() === verifierName.toLowerCase(),
@@ -132,7 +127,7 @@ export async function fetchLeaderboard() {
 
         return {
             user,
-            total: round(total),
+            total: Math.round(total),
             ...scores,
         };
     });
