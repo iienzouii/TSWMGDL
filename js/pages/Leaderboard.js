@@ -11,97 +11,138 @@ export default {
         leaderboard: [],
         loading: true,
         selected: 0,
+        search: '',
         err: [],
     }),
     template: `
         <main v-if="loading">
             <Spinner></Spinner>
         </main>
-        <main v-else class="page-leaderboard-container">
+        <main v-else class="page-leaderboard-container tswmgdl-lb">
             <div class="page-leaderboard">
-                <div class="error-container">
-                    <p class="error" v-if="err.length > 0">
+                <div class="error-container" v-if="err.length > 0">
+                    <p class="error">
                         Leaderboard may be incorrect, as the following levels could not be loaded: {{ err.join(', ') }}
                     </p>
                 </div>
-                <div class="board-container">
-                    <table class="board">
-                        <tr v-for="(ientry, i) in leaderboard">
-                            <td class="rank">
-                                <p class="type-label-lg">#{{ i + 1 }}</p>
-                            </td>
-                            <td class="total">
-                                <p class="type-label-lg">{{ whole(ientry.total) }}</p>
-                            </td>
-                            <td class="user" :class="{ 'active': selected == i }">
-                                <button @click="selected = i">
-                                    <span class="type-label-lg">{{ ientry.user }}</span>
-                                </button>
-                            </td>
-                        </tr>
-                    </table>
-                </div>
-                <div class="player-container">
-                    <div class="player">
-                        <h1>#{{ selected + 1 }} {{ entry.user }}</h1>
-                        <h3>{{ whole(entry.total) }}</h3>
-                        <h2 v-if="entry.verified.length > 0">Verified ({{ entry.verified.length}})</h2>
-                        <table class="table">
-                            <tr v-for="score in entry.verified">
-                                <td class="rank">
-                                    <p>#{{ score.rank }}</p>
-                                </td>
-                                <td class="level">
-                                    <a class="type-label-lg" target="_blank" :href="score.link">{{ score.level }}</a>
-                                </td>
-                                <td class="score">
-                                    <p>+{{ whole(score.score) }}</p>
-                                </td>
-                            </tr>
-                        </table>
-                        <h2 v-if="entry.completed.length > 0">Completed ({{ entry.completed.length }})</h2>
-                        <table class="table">
-                            <tr v-for="score in entry.completed">
-                                <td class="rank">
-                                    <p>#{{ score.rank }}</p>
-                                </td>
-                                <td class="level">
-                                    <a class="type-label-lg" target="_blank" :href="score.link">{{ score.level }}</a>
-                                </td>
-                                <td class="score">
-                                    <p>+{{ whole(score.score) }}</p>
-                                </td>
-                            </tr>
-                        </table>
-                        <h2 v-if="entry.progressed.length > 0">Progressed ({{entry.progressed.length}})</h2>
-                        <table class="table">
-                            <tr v-for="score in entry.progressed">
-                                <td class="rank">
-                                    <p>#{{ score.rank }}</p>
-                                </td>
-                                <td class="level">
-                                    <a class="type-label-lg" target="_blank" :href="score.link">{{ score.percent }}% {{ score.level }}</a>
-                                </td>
-                                <td class="score">
-                                    <p>+{{ whole(score.score) }}</p>
-                                </td>
-                            </tr>
-                        </table>
+
+                <aside class="board-container">
+                    <div class="board-search-wrap">
+                        <input
+                            v-model="search"
+                            type="text"
+                            class="board-search"
+                            placeholder="Search"
+                            aria-label="Search players"
+                        />
                     </div>
-                </div>
+
+                    <div class="board-list">
+                        <button
+                            v-for="{ entry: ientry, index: i } in filteredLeaderboard"
+                            :key="ientry.user"
+                            type="button"
+                            class="board-card"
+                            :class="{ active: selected === i }"
+                            @click="selected = i"
+                        >
+                            <span class="rank">#{{ i + 1 }}</span>
+                            <span class="user">{{ ientry.user }}</span>
+                            <span class="total">{{ whole(ientry.total) }}</span>
+                        </button>
+                    </div>
+                </aside>
+
+                <section class="player-container" v-if="entry">
+                    <div class="player">
+                        <div class="player-header">
+                            <div>
+                                <h1>#{{ selected + 1 }} {{ entry.user }}</h1>
+                                <div class="player-sub">TOTAL POINTS</div>
+                            </div>
+                            <div class="player-total">{{ whole(entry.total) }}</div>
+                        </div>
+
+                        <div class="record-section" v-if="entry.verified.length > 0">
+                            <h2>Verified ({{ entry.verified.length }})</h2>
+                            <div class="record-list">
+                                <a
+                                    v-for="score in entry.verified"
+                                    :key="'v-' + score.level"
+                                    class="record-card"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    :href="score.link"
+                                >
+                                    <span class="rank">#{{ score.rank }}</span>
+                                    <span class="level">{{ score.level }}</span>
+                                    <span class="score">+{{ whole(score.score) }}</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="record-section" v-if="entry.completed.length > 0">
+                            <h2>Completed ({{ entry.completed.length }})</h2>
+                            <div class="record-list">
+                                <a
+                                    v-for="score in entry.completed"
+                                    :key="'c-' + score.level"
+                                    class="record-card"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    :href="score.link"
+                                >
+                                    <span class="rank">#{{ score.rank }}</span>
+                                    <span class="level">{{ score.level }}</span>
+                                    <span class="score">+{{ whole(score.score) }}</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="record-section" v-if="entry.progressed.length > 0">
+                            <h2>Progressed ({{ entry.progressed.length }})</h2>
+                            <div class="record-list">
+                                <a
+                                    v-for="score in entry.progressed"
+                                    :key="'p-' + score.level"
+                                    class="record-card"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    :href="score.link"
+                                >
+                                    <span class="rank">#{{ score.rank }}</span>
+                                    <span class="level">{{ score.percent }}% {{ score.level }}</span>
+                                    <span class="score">+{{ whole(score.score) }}</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </div>
         </main>
     `,
     computed: {
+        filteredLeaderboard() {
+            const q = this.search.trim().toLowerCase();
+            return this.leaderboard
+                .map((entry, index) => ({ entry, index }))
+                .filter(({ entry }) => !q || entry.user.toLowerCase().includes(q));
+        },
         entry() {
-            return this.leaderboard[this.selected];
+            return this.leaderboard[this.selected] || this.leaderboard[0];
+        },
+    },
+    watch: {
+        filteredLeaderboard(list) {
+            if (list.length > 0 && !list.some((item) => item.index === this.selected)) {
+                this.selected = list[0].index;
+            }
         },
     },
     async mounted() {
         const [leaderboard, err] = await fetchLeaderboard();
         this.leaderboard = leaderboard;
         this.err = err;
-        // Hide loading spinner
         this.loading = false;
     },
     methods: {
