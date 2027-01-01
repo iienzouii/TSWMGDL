@@ -10,7 +10,7 @@ export function embed(video) {
 }
 
 export function localize(num) {
-    return num.toLocaleString(undefined, { minimumFractionDigits: 3 });
+    return Math.round(Number(num) || 0).toLocaleString();
 }
 
 export function getThumbnailFromId(id) {
