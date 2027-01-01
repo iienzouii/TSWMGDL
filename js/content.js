@@ -14,13 +14,14 @@ export async function fetchList() {
                 const levelResult = await fetch(`${dir}/${path}.json`);
                 try {
                     const level = await levelResult.json();
+                    const records = Array.isArray(level.records)
+                        ? [...level.records].sort((a, b) => (b.percent ?? 0) - (a.percent ?? 0))
+                        : [];
                     return [
                         {
                             ...level,
                             path,
-                            records: level.records.sort(
-                                (a, b) => b.percent - a.percent,
-                            ),
+                            records,
                         },
                         null,
                     ];
@@ -48,44 +49,61 @@ export async function fetchEditors() {
 
 export async function fetchLeaderboard() {
     const list = await fetchList();
+    if (!Array.isArray(list)) {
+        return [[], ['list']];
+    }
 
     const scoreMap = {};
     const errs = [];
     list.forEach(([level, err], rank) => {
-        if (err) {
-            errs.push(err);
+        if (err || !level) {
+            if (err) errs.push(err);
             return;
         }
 
-        // Verification
-        const verifier = Object.keys(scoreMap).find(
-            (u) => u.toLowerCase() === level.verifier.toLowerCase(),
-        ) || level.verifier;
-        scoreMap[verifier] ??= {
-            verified: [],
-            completed: [],
-            progressed: [],
-        };
-        const { verified } = scoreMap[verifier];
-        verified.push({
-            rank: rank + 1,
-            level: level.name,
-            score: score(rank + 1, 100, level.percentToQualify),
-            link: level.verification,
-        });
+        // Verification (fallback to author/creators if `verifier` is omitted)
+        const rawVerifier =
+            level.verifier ||
+            level.author ||
+            (Array.isArray(level.creators) ? level.creators[0] : '');
+
+        if (typeof rawVerifier === 'string' && rawVerifier.trim()) {
+            const verifierName = rawVerifier.trim();
+            const verifier =
+                Object.keys(scoreMap).find(
+                    (u) => u.toLowerCase() === verifierName.toLowerCase(),
+                ) || verifierName;
+            scoreMap[verifier] ??= {
+                verified: [],
+                completed: [],
+                progressed: [],
+            };
+            scoreMap[verifier].verified.push({
+                rank: rank + 1,
+                level: level.name,
+                score: score(rank + 1, 100, level.percentToQualify),
+                link: level.verification,
+            });
+        }
 
         // Records
-        level.records.forEach((record) => {
-            const user = Object.keys(scoreMap).find(
-                (u) => u.toLowerCase() === record.user.toLowerCase(),
-            ) || record.user;
+        (level.records || []).forEach((record) => {
+            if (!record || typeof record.user !== 'string' || !record.user.trim()) {
+                return;
+            }
+            const recordUser = record.user.trim();
+            const user =
+                Object.keys(scoreMap).find(
+                    (u) => u.toLowerCase() === recordUser.toLowerCase(),
+                ) || recordUser;
             scoreMap[user] ??= {
                 verified: [],
                 completed: [],
                 progressed: [],
             };
             const { completed, progressed } = scoreMap[user];
-            if (record.percent === 100) {
+            const percent = record.percent ?? 100;
+            if (percent === 100) {
                 completed.push({
                     rank: rank + 1,
                     level: level.name,
@@ -98,8 +116,8 @@ export async function fetchLeaderboard() {
             progressed.push({
                 rank: rank + 1,
                 level: level.name,
-                percent: record.percent,
-                score: score(rank + 1, record.percent, level.percentToQualify),
+                percent,
+                score: score(rank + 1, percent, level.percentToQualify),
                 link: record.link,
             });
         });
