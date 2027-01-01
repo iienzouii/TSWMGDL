@@ -131,12 +131,7 @@ export default {
                         :key="index"
                         class="victor-row"
                     >
-                        <div class="victors-info">
-                            <span class="victor-name">{{ record.user }}</span>
-                            <span class="victor-meta">
-                                {{ record.percent || 100 }}%<span v-if="record.hz"> · {{ record.hz }}Hz</span>
-                            </span>
-                        </div>
+                        <span class="victor-name">{{ record.user }}</span>
                         <a
                             v-if="record.link"
                             class="victor-video-btn"
