@@ -76,21 +76,21 @@ export default {
             <div class="level-container">
                 <div class="level" v-if="level">
                     <h1>{{ level.name }}</h1>
-                    <p class="level-creator">
-                        <span class="level-creator__label">CREATOR</span>
+                    <div class="level-creator">
+                        <span class="level-creator__label">Creator:</span>
                         <span class="level-creator__value">
                             {{ Array.isArray(level.creators) && level.creators.length ? level.creators.join(', ') : level.author }}
                         </span>
-                    </p>
+                    </div>
                     <iframe class="video" id="videoframe" :src="video" frameborder="0"></iframe>
                     <div class="level-stats-row">
-                        <div>
+                        <div class="level-stat">
                             <div class="type-title-sm">POINTS WHEN COMPLETED</div>
-                            <p>100</p>
+                            <p class="level-stat__value">100</p>
                         </div>
-                        <div class="level-stats-row__right">
+                        <div class="level-stat level-stat--right">
                             <div class="type-title-sm">ID</div>
-                            <p>{{ level.id }}</p>
+                            <p class="level-stat__value">{{ level.id }}</p>
                         </div>
                     </div>
                 </div>
