@@ -76,27 +76,32 @@ export default {
             <div class="level-container">
                 <div class="level" v-if="level">
                     <h1>{{ level.name }}</h1>
-                    <p><strong>CREATOR</strong> {{ Array.isArray(level.creators) && level.creators.length ? level.creators.join(', ') : level.author }}</p>
+                    <p class="level-creator">
+                        <span class="level-creator__label">CREATOR</span>
+                        <span class="level-creator__value">
+                            {{ Array.isArray(level.creators) && level.creators.length ? level.creators.join(', ') : level.author }}
+                        </span>
+                    </p>
                     <iframe class="video" id="videoframe" :src="video" frameborder="0"></iframe>
-                    <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                    <div class="level-stats-row">
                         <div>
-                            <div>POINTS WHEN COMPLETED</div>
+                            <div class="type-title-sm">POINTS WHEN COMPLETED</div>
                             <p>100</p>
                         </div>
-                        <div style="text-align: right;">
-                            <div>ID</div>
+                        <div class="level-stats-row__right">
+                            <div class="type-title-sm">ID</div>
                             <p>{{ level.id }}</p>
                         </div>
                     </div>
                 </div>
-                <div v-else class="level" style="height: 100%; justify-content: center; align-items: center;">
+                <div v-else class="level level-empty">
                     <p>(ノಠ益ಠ)ノ彡┻━┻</p>
+                    <div v-if="errors.length > 0" class="errors">
+                        <p class="error" v-for="error of errors">{{ error }}</p>
+                    </div>
                 </div>
             </div>
             <div class="meta-container victors-panel">
-                <div class="errors" v-show="errors.length > 0">
-                    <p class="error" v-for="error of errors">{{ error }}</p>
-                </div>
                 <div class="victors-header">
                     <h2>Victors ({{ victors.length }})</h2>
                 </div>
