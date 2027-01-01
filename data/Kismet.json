@@ -1,0 +1,19 @@
+{
+    "id": 144423287,
+    "name": "Kismet",
+    "author": "ciibule",
+    "creators": ["ciibule"],
+    "verification": "https://www.youtube.com/watch?v=Gdi0Z3ucv4c",
+    "records": [
+        {
+            "user": "kannzgd",
+            "link": "https://www.youtube.com/watch?v=rpMcbemMmvo",
+            "percent": 100
+        },
+        {
+            "user": "iienzouii",
+            "link": "https://www.youtube.com/watch?v=yeiDZQcaK6g",
+            "percent": 100
+        }
+    ]
+}
