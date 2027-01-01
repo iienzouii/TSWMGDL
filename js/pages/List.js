@@ -86,7 +86,7 @@ export default {
                     <div class="level-stats-row">
                         <div class="level-stat">
                             <div class="type-title-sm">POINTS WHEN COMPLETED</div>
-                            <p class="level-stat__value">100</p>
+                            <p class="level-stat__value">{{ completionPoints }}</p>
                         </div>
                         <div class="level-stat level-stat--right">
                             <div class="type-title-sm">ID</div>
@@ -168,6 +168,16 @@ export default {
         },
         level() {
             return this.list?.[this.selected]?.[0] || null;
+        },
+        completionPoints() {
+            if (!this.level) return 0;
+            const rank = this.selected + 1;
+            if (this.isOldList || rank > 150) return 0;
+            const minPercent = Number.isFinite(this.level.percentToQualify)
+                ? this.level.percentToQualify
+                : 100;
+            const points = score(rank, 100, minPercent);
+            return Number.isFinite(points) ? points : 0;
         },
         victors() {
             return (this.level?.records || []).filter((r) => (r.percent ?? 100) >= 100);
