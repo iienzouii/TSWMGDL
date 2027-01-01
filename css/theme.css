@@ -751,7 +751,7 @@ textarea,
 }
 
 /* ==========================================================================
-   Leaderboard view (aligned panels, header, and cards)
+   Leaderboard view (capped & scrollable panels, aligned header & cards)
    ========================================================================== */
 .tswmgdl-lb.page-leaderboard-container {
   max-width: 1320px;
@@ -763,7 +763,7 @@ textarea,
   display: grid;
   grid-template-columns: 330px minmax(0, 1fr);
   gap: 1.5rem;
-  align-items: stretch;
+  align-items: start;
 }
 
 .tswmgdl-lb .error-container {
@@ -779,16 +779,25 @@ textarea,
 .tswmgdl-lb .board-container {
   display: flex;
   flex-direction: column;
+  max-height: 78vh;
+  overflow-y: auto;
   background-color: rgba(22, 16, 36, 0.78);
   border: 1.5px solid rgba(255, 16, 240, 0.45);
   box-shadow: 0 0 22px rgba(255, 16, 240, 0.14), inset 0 0 14px rgba(255, 16, 240, 0.05);
   border-radius: 18px;
   padding: 1.15rem;
   box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
 }
 
 .tswmgdl-lb .board-search-wrap {
-  margin-bottom: 0.9rem;
+  position: sticky;
+  top: -1.15rem;
+  z-index: 2;
+  background-color: #161024;
+  padding-bottom: 0.9rem;
+  margin-bottom: 0.15rem;
 }
 
 .tswmgdl-lb .board-search {
@@ -818,8 +827,6 @@ textarea,
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-  max-height: 62vh;
-  overflow-y: auto;
   padding-right: 0.2rem;
 }
 
@@ -870,13 +877,48 @@ textarea,
 }
 
 .tswmgdl-lb .player {
-  height: 100%;
+  max-height: 78vh;
+  overflow-y: auto;
   background-color: rgba(22, 16, 36, 0.78);
   border: 1.5px solid rgba(255, 16, 240, 0.45);
   box-shadow: 0 0 22px rgba(255, 16, 240, 0.14), inset 0 0 14px rgba(255, 16, 240, 0.05);
   border-radius: 18px;
   padding: 1.65rem 1.85rem;
   box-sizing: border-box;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+/* Hover-to-reveal neon-pink scrollbars on both capped panels */
+.tswmgdl-lb .board-container::-webkit-scrollbar,
+.tswmgdl-lb .player::-webkit-scrollbar {
+  width: 5px;
+}
+
+.tswmgdl-lb .board-container::-webkit-scrollbar-track,
+.tswmgdl-lb .player::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.tswmgdl-lb .board-container::-webkit-scrollbar-thumb,
+.tswmgdl-lb .player::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 999px;
+}
+
+.tswmgdl-lb .board-container:hover,
+.tswmgdl-lb .player:hover {
+  scrollbar-color: rgba(255, 16, 240, 0.78) transparent;
+}
+
+.tswmgdl-lb .board-container:hover::-webkit-scrollbar-thumb,
+.tswmgdl-lb .player:hover::-webkit-scrollbar-thumb {
+  background: rgba(255, 16, 240, 0.78);
+}
+
+.tswmgdl-lb .board-container:hover::-webkit-scrollbar-thumb:hover,
+.tswmgdl-lb .player:hover::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-pink);
 }
 
 .tswmgdl-lb .player-header {
@@ -978,14 +1020,10 @@ textarea,
 @media (max-width: 960px) {
   .tswmgdl-lb .page-leaderboard {
     grid-template-columns: 1fr;
-    align-items: start;
   }
 
+  .tswmgdl-lb .board-container,
   .tswmgdl-lb .player {
-    height: auto;
-  }
-
-  .tswmgdl-lb .board-list {
-    max-height: 320px;
+    max-height: 60vh;
   }
 }
