@@ -1028,122 +1028,200 @@ textarea,
   }
 }
 
-.tswmgdl-lb .record-list {
-
-display: flex;
-
-flex-direction: column;
-
-gap: 0.65rem;
-
+/* ==========================================================================
+   Submit Record view (split form + local history + guidelines)
+   ========================================================================== */
+.tswmgdl-submit {
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 1.75rem 1.5rem 4rem;
+  color: var(--text-primary);
 }
 
-
-
-.tswmgdl-lb .record-card {
-
-display: grid;
-
-grid-template-columns: 52px minmax(0, 1fr) auto;
-
-align-items: center;
-
-gap: 0.85rem;
-
-padding: 0.9rem 1.2rem;
-
-border-radius: 12px;
-
-border: 1px solid rgba(255, 16, 240, 0.24);
-
-background-color: #140d1e;
-
-color: var(--text-primary);
-
-text-decoration: none;
-
-transition: border-color 0.15s ease, transform 0.15s ease;
-
+.tswmgdl-submit .submit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) 3px minmax(0, 0.95fr);
+  gap: 2.25rem;
+  align-items: start;
+  background-color: rgba(22, 16, 36, 0.85);
+  border: 1.5px solid rgba(255, 16, 240, 0.45);
+  box-shadow: 0 0 24px rgba(255, 16, 240, 0.14), inset 0 0 14px rgba(255, 16, 240, 0.05);
+  border-radius: 18px;
+  padding: 2.15rem;
+  box-sizing: border-box;
 }
 
-
-
-.tswmgdl-lb .record-card:hover {
-
-border-color: var(--neon-pink);
-
-color: var(--neon-pink);
-
-transform: translateX(2px);
-
+.tswmgdl-submit .submit-divider {
+  align-self: stretch;
+  background: linear-gradient(180deg, var(--neon-pink), rgba(255, 16, 240, 0.22));
+  border-radius: 999px;
 }
 
-
-
-.tswmgdl-lb .record-card .rank {
-
-color: var(--text-secondary);
-
-font-weight: 700;
-
+.tswmgdl-submit .submit-col-header {
+  text-align: center;
+  margin-bottom: 1.4rem;
 }
 
-
-
-.tswmgdl-lb .record-card .level {
-
-font-weight: 600;
-
-overflow: hidden;
-
-text-overflow: ellipsis;
-
-white-space: nowrap;
-
+.tswmgdl-submit .submit-col-header h1,
+.tswmgdl-submit .submit-guidelines h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.6rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-primary);
 }
 
-
-
-.tswmgdl-lb .record-card .score {
-
-color: var(--neon-pink);
-
-font-weight: 700;
-
-font-variant-numeric: tabular-nums;
-
-white-space: nowrap;
-
+.tswmgdl-submit .submit-sub {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.92rem;
 }
 
-
-
-.tswmgdl-lb,
-
-.tswmgdl-lb * {
-
-font-family: "Lexend Deca", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
-
+.tswmgdl-submit .submit-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
+.tswmgdl-submit .submit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
 
+.tswmgdl-submit .submit-field--full {
+  grid-column: 1 / -1;
+}
+
+.tswmgdl-submit .submit-field input,
+.tswmgdl-submit .submit-field select,
+.tswmgdl-submit .submit-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.78rem 0.95rem;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255, 16, 240, 0.35);
+  background-color: #140d1e;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tswmgdl-submit .submit-field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.tswmgdl-submit .submit-field input:focus,
+.tswmgdl-submit .submit-field select:focus,
+.tswmgdl-submit .submit-field textarea:focus {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 0 3px rgba(255, 16, 240, 0.22);
+}
+
+.tswmgdl-submit .submit-actions {
+  grid-column: 1 / -1;
+  margin-top: 0.25rem;
+}
+
+.tswmgdl-submit .submit-btn {
+  width: 100%;
+  padding: 0.9rem 1.25rem;
+  border: 1.5px solid var(--neon-pink);
+  border-radius: 10px;
+  background-color: var(--neon-pink);
+  color: #09070d !important;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.tswmgdl-submit .submit-btn:hover {
+  background-color: #09070d;
+  color: var(--neon-pink) !important;
+}
+
+.tswmgdl-submit .submit-history {
+  margin-top: 1.85rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid rgba(255, 16, 240, 0.25);
+}
+
+.tswmgdl-submit .submit-history h3 {
+  margin: 0 0 0.8rem;
+  font-size: 1rem;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.tswmgdl-submit .submit-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.tswmgdl-submit .submit-history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(255, 16, 240, 0.2), rgba(20, 13, 30, 0.95));
+  border: 1px solid rgba(255, 16, 240, 0.35);
+}
+
+.tswmgdl-submit .submit-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  background: rgba(255, 16, 240, 0.22);
+  color: #ff7af7;
+  white-space: nowrap;
+}
+
+.tswmgdl-submit .submit-guidelines p {
+  color: var(--text-secondary);
+  line-height: 1.55;
+  margin: 0 0 1rem;
+}
+
+.tswmgdl-submit .submit-guidelines ul {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.tswmgdl-submit .submit-guidelines li::marker {
+  color: var(--neon-pink);
+}
+
+.tswmgdl-submit,
+.tswmgdl-submit * {
+  font-family: "Lexend Deca", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+}
 
 @media (max-width: 960px) {
+  .tswmgdl-submit .submit-grid {
+    grid-template-columns: 1fr;
+    padding: 1.4rem;
+  }
 
-.tswmgdl-lb .page-leaderboard {
+  .tswmgdl-submit .submit-divider {
+    height: 3px;
+    width: 100%;
+  }
 
-grid-template-columns: 1fr;
-
-}
-
-
-
-.tswmgdl-lb .board-container,
-
-.tswmgdl-lb .player {
-
-max-height: 60vh;
-
-}
-
+  .tswmgdl-submit .submit-form {
+    grid-template-columns: 1fr;
+  }
 }
