@@ -1225,3 +1225,14 @@ textarea,
     grid-template-columns: 1fr;
   }
 }
+.tswmgdl-submit button.submit-btn {
+  background-color: var(--neon-pink) !important;
+  color: #09070d !important;
+  border: 1.5px solid var(--neon-pink) !important;
+  opacity: 1 !important;
+}
+
+.tswmgdl-submit button.submit-btn:hover {
+  background-color: #09070d !important;
+  color: var(--neon-pink) !important;
+}
