@@ -7,7 +7,6 @@ export default {
             mode: "classic",
             player: "",
             level: "",
-            percent: 100,
             device: "PC",
             video: "",
             rawFootage: "",
@@ -22,7 +21,6 @@ export default {
                 mode: this.mode,
                 player: this.player,
                 level: this.level,
-                percent: this.percent,
                 device: this.device,
                 date: new Date().toLocaleDateString(),
                 status: "PENDING",
@@ -31,12 +29,12 @@ export default {
             this.history = [entry, ...this.history].slice(0, 8);
             localStorage.setItem(STORAGE_KEY, JSON.stringify(this.history));
 
-            const title = `[${this.mode.toUpperCase()}] ${this.player} — ${this.level} (${this.percent}%)`;
+            const title = `[${this.mode.toUpperCase()}] ${this.player} — ${this.level} (100%)`;
             const body = [
                 `**Mode:** ${this.mode}`,
                 `**Player:** ${this.player}`,
                 `**Level:** ${this.level}`,
-                `**Progress:** ${this.percent}%`,
+                `**Progress:** 100% (Completion)`,
                 `**Device:** ${this.device}`,
                 `**Video:** ${this.video}`,
                 this.rawFootage ? `**Raw Footage:** ${this.rawFootage}` : null,
@@ -60,7 +58,7 @@ export default {
                     <div class="submit-col-header">
                         <h1>Record Submission</h1>
                         <p class="submit-sub">
-                            Fill out your run to open a pre-filled GitHub Issue for staff review.
+                            Fill out your completion to open a pre-filled GitHub Issue for staff review.
                         </p>
                     </div>
 
@@ -75,12 +73,7 @@ export default {
                             <input v-model.trim="level" type="text" required placeholder="Bloodbath" />
                         </label>
 
-                        <label class="submit-field">
-                            Completion %
-                            <input v-model.number="percent" type="number" min="1" max="100" required />
-                        </label>
-
-                        <label class="submit-field">
+                        <label class="submit-field submit-field--full">
                             Device / Mode
                             <select v-model="device">
                                 <option value="PC">PC (Classic)</option>
@@ -114,7 +107,7 @@ export default {
                         <div class="submit-history-list">
                             <div class="submit-history-item" v-for="item in history" :key="item.id">
                                 <div>
-                                    <strong>{{ item.level }}</strong> — {{ item.player }} ({{ item.percent }}%)
+                                    <strong>{{ item.level }}</strong> — {{ item.player }} (100%)
                                     <div class="submit-sub">{{ item.device }} · {{ item.date }}</div>
                                 </div>
                                 <span class="submit-badge">{{ item.status }}</span>
@@ -128,9 +121,8 @@ export default {
                 <aside class="submit-guidelines">
                     <h2>Submission Guidelines</h2>
                     <p>
-                        Submit your TSWMGDL completion or progress run. Include raw footage,
-                        FPS/CBF details, and a clean video link—this opens a pre-filled GitHub Issue
-                        for review.
+                        Only 100% completions are accepted. Include raw footage, FPS/CBF details,
+                        and a clean video link—this opens a pre-filled GitHub Issue for review.
                     </p>
                     <ul>
                         <li>Your completion video and raw footage must have clicks audible throughout the run.</li>
